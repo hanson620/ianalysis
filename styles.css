@@ -16,3 +16,8 @@
 .article-disclaimer a:focus-visible,.about-source a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .about-source{margin-top:45px;font-size:.85rem}
 @media(max-width:760px){.course-outline{padding:22px}.course-outline li{gap:8px 12px}}
+
+/* 首頁只保留兩門精選課程，完整清單留在課程頁。 */
+.home-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px}
+.home-card-grid .card-image{height:300px}
+@media(max-width:700px){.home-card-grid{grid-template-columns:1fr}.home-card-grid .card-image{height:280px}}

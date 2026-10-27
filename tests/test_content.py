@@ -17,6 +17,14 @@ class ContentTests(unittest.TestCase):
     def test_about_page_does_not_claim_official_bio(self):
         self.assertIn('不是原站的官方自述', APP)
         self.assertIn('原站核對售價', APP)
+    def test_home_keeps_only_primary_sections(self):
+        home = APP.split('function home() {', 1)[1].split('function coursesPage()', 1)[0]
+        self.assertIn('courses.slice(0, 2).map(courseCard)', home)
+        self.assertIn('瀏覽所有課程', home)
+        self.assertIn('閱讀課程導讀', home)
+        self.assertNotIn('intro-strip', home)
+        self.assertNotIn('closing-section', home)
+        self.assertNotIn('SCROLL TO EXPLORE', home)
 
 
 if __name__ == '__main__':
