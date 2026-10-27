@@ -21,3 +21,26 @@
 .home-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px}
 .home-card-grid .card-image{height:300px}
 @media(max-width:700px){.home-card-grid{grid-template-columns:1fr}.home-card-grid .card-image{height:280px}}
+
+/* Focused feedback: no motion when the visitor requests reduced motion. */
+.text-action.just-added{color:#315b48;font-weight:700}
+@media (prefers-reduced-motion:no-preference){
+.text-action.just-added{animation:add-pop .42s ease-out}
+.cart-link.cart-bump .cart-count{animation:cart-pop .55s ease-out}
+@keyframes add-pop{0%{transform:scale(1)}45%{transform:scale(1.09)}100%{transform:scale(1)}}
+@keyframes cart-pop{0%{transform:scale(1)}45%{transform:scale(1.35)}100%{transform:scale(1)}}
+}
+.payment-methods{border:0;padding:0;margin:34px 0 0;min-width:0}
+.payment-methods legend{font:500 25px var(--serif)}
+.payment-methods>p{font-size:12px;color:var(--ink-soft);line-height:1.8;margin:8px 0 18px}
+.payment-methods label{display:flex;gap:14px;align-items:center;padding:17px;border:1px solid var(--line);margin-top:10px;cursor:pointer}
+.payment-methods label:has(input:checked){border-color:var(--ink);background:#e9e9df}
+.payment-methods input{accent-color:var(--ink);width:18px;height:18px;flex:none}
+.payment-methods label span{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.payment-methods small{color:var(--ink-soft);font-size:11px}
+.confirmation .prototype-alert{text-align:left}
+.confirmation-recap p{font-size:13px;overflow-wrap:anywhere}
+.confirmation-recap h2:not(:first-child){margin-top:32px}
+.review-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.button-secondary{border:1px solid var(--ink);background:transparent;color:var(--ink)}
+@media(max-width:600px){.review-actions .button{width:100%;justify-content:center}}
