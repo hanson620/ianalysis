@@ -19,3 +19,19 @@ for (const path of ['/', '/courses', '/article', '/about', '/cart', '/checkout',
     assert.match(result.stdout, path === '/does-not-exist' ? /404/ : /OK/);
   });
 }
+
+test('有選購項目時結帳表單包含參與方式與職業欄位', () => {
+  const script = `
+    const root = { innerHTML: '', addEventListener() {} };
+    globalThis.document = { getElementById: () => root };
+    globalThis.localStorage = { getItem: () => JSON.stringify([{ id: 'attack', quantity: 1 }]) };
+    globalThis.window = { location: { pathname: '/checkout' }, addEventListener() {} };
+    globalThis.location = window.location;
+    await import('./app.mjs');
+    console.log(root.innerHTML);
+  `;
+  const result = spawnSync(process.execPath, ['--input-type=module', '-e', script], { cwd: new URL('..', import.meta.url), encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /id="checkout-form"/);
+  for (const field of ['idNumber', 'attendance', 'occupation', 'jobTitle']) assert.match(result.stdout, new RegExp(`name="${field}"`));
+});
