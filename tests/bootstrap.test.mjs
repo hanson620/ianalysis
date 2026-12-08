@@ -33,5 +33,7 @@ test('有選購項目時結帳表單包含參與方式與職業欄位', () => {
   const result = spawnSync(process.execPath, ['--input-type=module', '-e', script], { cwd: new URL('..', import.meta.url), encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /id="checkout-form"/);
-  for (const field of ['idNumber', 'attendance', 'occupation', 'jobTitle']) assert.match(result.stdout, new RegExp(`name="${field}"`));
+  for (const field of ['idNumber', 'attendance', 'organization', 'jobTitle', 'licenses', 'licenseOther']) assert.match(result.stdout, new RegExp(`name="${field}"`));
+  assert.match(result.stdout, /<legend>02 \/ 課程參與方式（必填）<\/legend>/);
+  assert.match(result.stdout, /<p class="attendance-hint">若非全程線上，或還不確定，請先選擇現場上課<\/p><\/fieldset>/);
 });

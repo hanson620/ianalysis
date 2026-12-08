@@ -51,4 +51,7 @@
 .choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .choice-grid label{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid var(--line);cursor:pointer}
 .choice-grid input{accent-color:var(--ink);width:18px;height:18px;flex:none}
+.attendance-hint{color:var(--red);font-size:13px;line-height:1.7;margin:12px 0 0}
 @media(max-width:500px){.choice-grid{grid-template-columns:1fr}}
+
+.license-other-label{display:block;margin-top:16px}.license-other-label input:disabled{opacity:.55;cursor:not-allowed}
